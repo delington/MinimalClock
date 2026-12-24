@@ -2,6 +2,8 @@ package com.minimalclock
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -14,6 +16,8 @@ import android.os.Build
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.max
 import kotlin.math.min
 
@@ -46,16 +50,18 @@ class ClockWidgetProvider : AppWidgetProvider() {
         private val CLOCK_CHANGE_ACTIONS = setOf(
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
-            Intent.ACTION_BOOT_COMPLETED
+            Intent.ACTION_BOOT_COMPLETED,
+            ACTION_DATE_REFRESH
         )
 
         private val clockIds = listOf(
-            R.id.clock_sans_light, R.id.clock_sans_regular,
-            R.id.clock_sans_medium, R.id.clock_sans_bold,
-            R.id.clock_serif_light, R.id.clock_serif_regular,
-            R.id.clock_serif_medium, R.id.clock_serif_bold,
-            R.id.clock_mono_light, R.id.clock_mono_regular,
-            R.id.clock_mono_medium, R.id.clock_mono_bold
+            R.id.clock_sans_light, R.id.clock_sans_regular, R.id.clock_sans_medium, R.id.clock_sans_bold,
+            R.id.clock_serif_light, R.id.clock_serif_regular, R.id.clock_serif_medium, R.id.clock_serif_bold,
+            R.id.clock_mono_light, R.id.clock_mono_regular, R.id.clock_mono_medium, R.id.clock_mono_bold,
+            R.id.clock_condensed_light, R.id.clock_condensed_regular, R.id.clock_condensed_medium, R.id.clock_condensed_bold,
+            R.id.clock_black_light, R.id.clock_black_regular, R.id.clock_black_medium, R.id.clock_black_bold,
+            R.id.clock_casual_light, R.id.clock_casual_regular, R.id.clock_casual_medium, R.id.clock_casual_bold,
+            R.id.clock_cursive_light, R.id.clock_cursive_regular, R.id.clock_cursive_medium, R.id.clock_cursive_bold
         )
 
         fun refreshAll(context: Context) {
@@ -88,6 +94,13 @@ class ClockWidgetProvider : AppWidgetProvider() {
                     settings.cornerRadius * density
                 )
             )
+            views.setTextViewText(R.id.widget_date, ClockSettings.formatDate(settings))
+            views.setTextColor(R.id.widget_date, settings.textColor)
+            views.setTextViewTextSize(
+                R.id.widget_date,
+                TypedValue.COMPLEX_UNIT_SP,
+                settings.dateTextSize.toFloat()
+            )
 
             val selectedClock = clockId(settings.fontFamily, settings.fontWeight)
             clockIds.forEach { id ->
@@ -99,14 +112,46 @@ class ClockWidgetProvider : AppWidgetProvider() {
                     heightDp,
                     density,
                     settings.fontFamily,
-                    settings.fontWeight
+                    settings.fontWeight,
+                    settings.dateTextSize
                 )
             } else {
                 FIXED_TEXT_SIZE_SP
             }
             views.setTextViewTextSize(selectedClock, TypedValue.COMPLEX_UNIT_SP, textSize)
             views.setTextColor(selectedClock, settings.textColor)
+            val settingsIntent = Intent(context, SettingsActivity::class.java)
+            val settingsPendingIntent = PendingIntent.getActivity(
+                context,
+                0,
+                settingsIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(R.id.widget_root, settingsPendingIntent)
             manager.updateAppWidget(appWidgetId, views)
+            scheduleDateRefresh(context)
+        }
+
+        private fun scheduleDateRefresh(context: Context) {
+            val nextMidnight = LocalDate.now()
+                .plusDays(1)
+                .atStartOfDay(ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli()
+            val refreshIntent = Intent(context, ClockWidgetProvider::class.java)
+                .setAction(ACTION_DATE_REFRESH)
+            val refreshPendingIntent = PendingIntent.getBroadcast(
+                context,
+                DATE_REFRESH_REQUEST_CODE,
+                refreshIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            alarms.setAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                nextMidnight,
+                refreshPendingIntent
+            )
         }
 
         private fun makeBackground(
@@ -134,10 +179,13 @@ class ClockWidgetProvider : AppWidgetProvider() {
             heightDp: Int,
             density: Float,
             family: String,
-            weight: String
+            weight: String,
+            dateTextSize: Int
         ): Float {
             val availableWidth = (widthDp - CONTENT_INSET_DP * 2) * density
-            val availableHeight = (heightDp - CONTENT_INSET_DP * 2) * density
+            val availableHeight =
+                (heightDp - CONTENT_INSET_DP * 2 - dateTextSize - DATE_LINE_EXTRA_HEIGHT_DP) *
+                    density
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 typeface = typefaceFor(family, weight)
             }
@@ -155,56 +203,51 @@ class ClockWidgetProvider : AppWidgetProvider() {
         }
 
         private fun clockId(family: String, weight: String): Int {
-            val familyIndex = when (family) {
-                ClockSettings.FONT_SERIF -> 1
-                ClockSettings.FONT_MONO -> 2
-                else -> 0
-            }
-            val weightIndex = when (weight) {
-                ClockSettings.WEIGHT_REGULAR -> 1
-                ClockSettings.WEIGHT_MEDIUM -> 2
-                ClockSettings.WEIGHT_BOLD -> 3
-                else -> 0
-            }
+            val familyIndex = ClockSettings.FONT_FAMILIES.indexOf(family).coerceAtLeast(0)
+            val weightIndex = ClockSettings.FONT_WEIGHTS.indexOf(weight).coerceAtLeast(0)
             return clockIds[familyIndex * WEIGHTS_PER_FAMILY + weightIndex]
         }
 
         private fun typefaceFor(family: String, weight: String): Typeface {
-            if (family != ClockSettings.FONT_SANS && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val typefaceFamily = ClockSettings.typefaceFamily(family)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 val weightValue = when (weight) {
                     ClockSettings.WEIGHT_LIGHT -> 300
                     ClockSettings.WEIGHT_MEDIUM -> 500
                     ClockSettings.WEIGHT_BOLD -> 700
                     else -> 400
                 }
-                val familyName = if (family == ClockSettings.FONT_SERIF) "serif" else "monospace"
-                return Typeface.create(Typeface.create(familyName, Typeface.NORMAL), weightValue, false)
+                return Typeface.create(
+                    Typeface.create(typefaceFamily, Typeface.NORMAL),
+                    weightValue,
+                    false
+                )
             }
-            val typefaceFamily = when {
-                family == ClockSettings.FONT_SERIF -> "serif"
-                family == ClockSettings.FONT_MONO -> "monospace"
-                weight == ClockSettings.WEIGHT_LIGHT -> "sans-serif-light"
-                weight == ClockSettings.WEIGHT_MEDIUM -> "sans-serif-medium"
-                else -> "sans-serif"
+            val resolvedFamily = when {
+                family == ClockSettings.FONT_SANS && weight == ClockSettings.WEIGHT_LIGHT ->
+                    "sans-serif-light"
+                family == ClockSettings.FONT_SANS && weight == ClockSettings.WEIGHT_MEDIUM ->
+                    "sans-serif-medium"
+                else -> typefaceFamily
             }
-            val typefaceStyle = if (
-                weight == ClockSettings.WEIGHT_BOLD &&
-                family != ClockSettings.FONT_SANS
-            ) {
+            val typefaceStyle = if (weight == ClockSettings.WEIGHT_BOLD) {
                 Typeface.BOLD
             } else {
                 Typeface.NORMAL
             }
-            return Typeface.create(typefaceFamily, typefaceStyle)
+            return Typeface.create(resolvedFamily, typefaceStyle)
         }
 
         private const val DEFAULT_WIDTH_DP = 250
         private const val DEFAULT_HEIGHT_DP = 110
         private const val CONTENT_INSET_DP = 4
+        private const val DATE_LINE_EXTRA_HEIGHT_DP = 2
         private const val FIXED_TEXT_SIZE_SP = 56f
         private const val MIN_TEXT_SIZE_SP = 8f
         private const val MAX_TEXT_SIZE_SP = 180f
         private const val SAMPLE_TIME = "88:88"
         private const val WEIGHTS_PER_FAMILY = 4
+        private const val ACTION_DATE_REFRESH = "com.minimalclock.ACTION_DATE_REFRESH"
+        private const val DATE_REFRESH_REQUEST_CODE = 1001
     }
 }

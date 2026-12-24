@@ -11,8 +11,14 @@ in this project folder yet.
 
 - Single-module Kotlin Android project with Gradle Wrapper.
 - Material 3 Compose settings screen and live clock preview.
-- Text and background color selection, transparent background toggle, font
-  family and weight selection, corner-radius slider, and auto-size toggle.
+- Text and background color selection with palette and custom RGB controls,
+  transparent background toggle, font family and weight selection,
+  corner-radius slider, and auto-size toggle.
+- Seven selectable built-in font families, with four weight choices.
+- Widget tap opens the settings activity.
+- Localized date and weekday line with English/Hungarian language, three date
+  formats, and adjustable text size; a one-shot midnight alarm keeps the
+  displayed date current.
 - Shared settings model and persistence with Android `SharedPreferences`.
 - Resizable standard Android AppWidget using `RemoteViews` and `TextClock`.
 - `HH:mm` display, transparent/solid rounded background, and measured automatic
@@ -31,15 +37,18 @@ None recorded.
 
 ## Known issues and limitations
 
-- The app has no automated unit, instrumentation, or UI tests.
+- Unit tests cover date formatting; widget interaction, launcher rendering,
+  instrumentation, and UI tests are not covered yet.
 - The widget has not been verified on a physical device or across launcher
   implementations; actual spacing and resize behavior can vary.
 - The settings preview is a fixed-size approximation, and widget auto-sizing
   measures a sample string against reported minimum widget dimensions.
+- Date and weekday text size can be adjusted from 12 to 24 sp; selecting a
+  background color switches the widget to solid-background mode.
 - API 26–27 do not provide all the serif/monospace font-weight variations
   represented in the settings UI.
-- Solid background color input is six-digit RGB; configurable alpha is not
-  implemented.
+- Font availability and weight rendering can vary by Android version and
+  device; older Android versions may fall back to available typeface styles.
 - No release signing or release distribution setup exists.
 - A successful local build does not guarantee that another computer has the
   required SDK components installed; install SDK Platform 36 and Build-Tools

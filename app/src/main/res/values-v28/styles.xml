@@ -1,34 +1,36 @@
 <resources>
-    <style name="WidgetClock.Serif.Light" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
-        <item name="android:fontWeight">300</item>
-    </style>
-    <style name="WidgetClock.Serif.Regular" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
-        <item name="android:fontWeight">400</item>
-    </style>
-    <style name="WidgetClock.Serif.Medium" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
-        <item name="android:fontWeight">500</item>
-    </style>
-    <style name="WidgetClock.Serif.Bold" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
-        <item name="android:fontWeight">700</item>
-    </style>
-    <style name="WidgetClock.Mono.Light" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
-        <item name="android:fontWeight">300</item>
-    </style>
-    <style name="WidgetClock.Mono.Regular" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
-        <item name="android:fontWeight">400</item>
-    </style>
-    <style name="WidgetClock.Mono.Medium" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
-        <item name="android:fontWeight">500</item>
-    </style>
-    <style name="WidgetClock.Mono.Bold" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
-        <item name="android:fontWeight">700</item>
-    </style>
+    <style name="WidgetClock.Sans.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Sans.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Sans.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Sans.Bold"><item name="android:fontWeight">700</item></style>
+
+    <style name="WidgetClock.Serif.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Serif.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Serif.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Serif.Bold"><item name="android:fontWeight">700</item></style>
+
+    <style name="WidgetClock.Mono.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Mono.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Mono.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Mono.Bold"><item name="android:fontWeight">700</item></style>
+
+    <style name="WidgetClock.Condensed.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Condensed.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Condensed.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Condensed.Bold"><item name="android:fontWeight">700</item></style>
+
+    <style name="WidgetClock.Black.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Black.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Black.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Black.Bold"><item name="android:fontWeight">700</item></style>
+
+    <style name="WidgetClock.Casual.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Casual.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Casual.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Casual.Bold"><item name="android:fontWeight">700</item></style>
+
+    <style name="WidgetClock.Cursive.Light"><item name="android:fontWeight">300</item></style>
+    <style name="WidgetClock.Cursive.Regular"><item name="android:fontWeight">400</item></style>
+    <style name="WidgetClock.Cursive.Medium"><item name="android:fontWeight">500</item></style>
+    <style name="WidgetClock.Cursive.Bold"><item name="android:fontWeight">700</item></style>
 </resources>

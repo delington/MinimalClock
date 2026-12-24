@@ -12,59 +12,112 @@
         android:contentDescription="@null"
         android:scaleType="fitXY" />
 
-    <TextClock
-        android:id="@+id/clock_sans_light"
-        style="@style/WidgetClock"
-        android:fontFamily="sans-serif-light"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_sans_regular"
-        style="@style/WidgetClock"
-        android:fontFamily="sans-serif"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_sans_medium"
-        style="@style/WidgetClock"
-        android:fontFamily="sans-serif-medium"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_sans_bold"
-        style="@style/WidgetClock"
-        android:fontFamily="sans-serif"
-        android:textStyle="bold"
-        android:visibility="gone" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
 
-    <TextClock
-        android:id="@+id/clock_serif_light"
-        style="@style/WidgetClock.Serif.Light"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_serif_regular"
-        style="@style/WidgetClock.Serif.Regular"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_serif_medium"
-        style="@style/WidgetClock.Serif.Medium"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_serif_bold"
-        style="@style/WidgetClock.Serif.Bold"
-        android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_sans_light"
+            style="@style/WidgetClock.Sans.Light" />
+        <TextClock
+            android:id="@+id/clock_sans_regular"
+            style="@style/WidgetClock.Sans.Regular" />
+        <TextClock
+            android:id="@+id/clock_sans_medium"
+            style="@style/WidgetClock.Sans.Medium" />
+        <TextClock
+            android:id="@+id/clock_sans_bold"
+            style="@style/WidgetClock.Sans.Bold" />
 
-    <TextClock
-        android:id="@+id/clock_mono_light"
-        style="@style/WidgetClock.Mono.Light"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_mono_regular"
-        style="@style/WidgetClock.Mono.Regular"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_mono_medium"
-        style="@style/WidgetClock.Mono.Medium"
-        android:visibility="gone" />
-    <TextClock
-        android:id="@+id/clock_mono_bold"
-        style="@style/WidgetClock.Mono.Bold"
-        android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_serif_light"
+            style="@style/WidgetClock.Serif.Light" />
+        <TextClock
+            android:id="@+id/clock_serif_regular"
+            style="@style/WidgetClock.Serif.Regular" />
+        <TextClock
+            android:id="@+id/clock_serif_medium"
+            style="@style/WidgetClock.Serif.Medium" />
+        <TextClock
+            android:id="@+id/clock_serif_bold"
+            style="@style/WidgetClock.Serif.Bold" />
+
+        <TextClock
+            android:id="@+id/clock_mono_light"
+            style="@style/WidgetClock.Mono.Light" />
+        <TextClock
+            android:id="@+id/clock_mono_regular"
+            style="@style/WidgetClock.Mono.Regular" />
+        <TextClock
+            android:id="@+id/clock_mono_medium"
+            style="@style/WidgetClock.Mono.Medium" />
+        <TextClock
+            android:id="@+id/clock_mono_bold"
+            style="@style/WidgetClock.Mono.Bold" />
+
+        <TextClock
+            android:id="@+id/clock_condensed_light"
+            style="@style/WidgetClock.Condensed.Light" />
+        <TextClock
+            android:id="@+id/clock_condensed_regular"
+            style="@style/WidgetClock.Condensed.Regular" />
+        <TextClock
+            android:id="@+id/clock_condensed_medium"
+            style="@style/WidgetClock.Condensed.Medium" />
+        <TextClock
+            android:id="@+id/clock_condensed_bold"
+            style="@style/WidgetClock.Condensed.Bold" />
+
+        <TextClock
+            android:id="@+id/clock_black_light"
+            style="@style/WidgetClock.Black.Light" />
+        <TextClock
+            android:id="@+id/clock_black_regular"
+            style="@style/WidgetClock.Black.Regular" />
+        <TextClock
+            android:id="@+id/clock_black_medium"
+            style="@style/WidgetClock.Black.Medium" />
+        <TextClock
+            android:id="@+id/clock_black_bold"
+            style="@style/WidgetClock.Black.Bold" />
+
+        <TextClock
+            android:id="@+id/clock_casual_light"
+            style="@style/WidgetClock.Casual.Light" />
+        <TextClock
+            android:id="@+id/clock_casual_regular"
+            style="@style/WidgetClock.Casual.Regular" />
+        <TextClock
+            android:id="@+id/clock_casual_medium"
+            style="@style/WidgetClock.Casual.Medium" />
+        <TextClock
+            android:id="@+id/clock_casual_bold"
+            style="@style/WidgetClock.Casual.Bold" />
+
+        <TextClock
+            android:id="@+id/clock_cursive_light"
+            style="@style/WidgetClock.Cursive.Light" />
+        <TextClock
+            android:id="@+id/clock_cursive_regular"
+            style="@style/WidgetClock.Cursive.Regular" />
+        <TextClock
+            android:id="@+id/clock_cursive_medium"
+            style="@style/WidgetClock.Cursive.Medium" />
+        <TextClock
+            android:id="@+id/clock_cursive_bold"
+            style="@style/WidgetClock.Cursive.Bold" />
+
+        <TextView
+            android:id="@+id/widget_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:paddingBottom="2dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
 </FrameLayout>

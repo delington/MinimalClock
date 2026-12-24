@@ -10,11 +10,15 @@ and a resizable Android AppWidget.
   Android 12 (API 31) and later; minimum dimensions are also declared for older
   Android versions.
 - Local time displayed as `HH:mm`, centered in the widget.
+- Tap the widget to open its settings.
 - Transparent or solid-color widget background, with adjustable rounded
   corners.
-- Text color selection from a palette or a six-digit hex color.
-- Sans-serif, serif, or monospace font family and light, regular, medium, or bold
-  weight choices.
+- Text and background color selection from a palette or a custom RGB picker
+  with sliders and six-digit hex entry.
+- Seven built-in font families and light, regular, medium, or bold weight
+  choices.
+- A compact date and weekday below the clock, with English or Hungarian
+  language, compact, full, or numeric formats, and adjustable 12–24 sp text.
 - Automatic text sizing to the widget's available dimensions, or a fixed-size
   option.
 - Settings preview that updates as preferences change.
@@ -74,8 +78,9 @@ use a multi-layered architecture or dependency injection.
 - `ClockPreferences.kt` defines the `ClockSettings` model, defaults, and
   persistence helpers. The same settings are read by the UI and widget.
 - `ClockWidgetProvider.kt` handles AppWidget updates, size changes, and system
-  time/time-zone/boot broadcasts. It creates a rounded background bitmap and
-  chooses a predeclared `TextClock` view for the selected typeface.
+  time/time-zone/boot broadcasts, plus a one-shot local-midnight refresh for
+  the date line. It creates a rounded background bitmap and chooses a
+  predeclared `TextClock` view for the selected typeface.
 - `app/src/main/res/layout/clock_widget.xml` uses standard `RemoteViews`
   components. `TextClock` keeps time current without a running service or
   `updatePeriodMillis` polling.
@@ -146,12 +151,15 @@ install, and launch the app on a selected physical device.
   approximation, not an exact rendering of every launcher size.
 - The fixed-size option uses 56 sp. Text appearance and font availability can
   vary by Android version and device.
-- On Android versions before API 28, serif and monospace font-weight choices
-  are not all independently representable; the view resources fall back to the
-  platform's available typeface styles.
+- Selecting a background color enables solid-background mode; the transparent
+  background toggle can restore wallpaper transparency at any time.
+- On Android versions before API 28, some font-weight choices are not
+  independently representable; the view resources fall back to platform
+  typeface styles.
 - A 4×2 target cell size is advertised only on API 31+; older launchers use the
   declared minimum dimensions and determine the grid placement themselves.
-- The project currently has no automated unit, instrumentation, or UI tests.
+- Unit tests cover English and Hungarian date formatting. Widget interaction,
+  launcher rendering, instrumentation, and UI tests are not yet covered.
 - No release build/signing configuration is included.
 
 ## Future development
@@ -160,9 +168,6 @@ These are suggestions, not implemented features:
 
 - Add widget and settings UI tests, plus validation on multiple Android
   versions and launcher implementations.
-- Consider adding a proper ARGB/alpha control if translucent (non-transparent)
-  backgrounds are desired; the current solid-color field accepts six-digit
-  RGB hex values.
 - Evaluate whether to add release signing and a documented release workflow.
 - Review accessibility, localization, and larger-font behavior on real
   devices.

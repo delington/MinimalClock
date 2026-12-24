@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,6 +43,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -56,8 +58,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import kotlinx.coroutines.delay
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
+import java.time.LocalDateTime
+import kotlin.math.roundToInt
 
 class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -118,7 +120,11 @@ private fun ClockSettingsScreen() {
                 ColorPicker(
                     title = "Background color",
                     color = settings.backgroundColor,
-                    onColorChange = { saveSettings(settings.copy(backgroundColor = it)) }
+                    onColorChange = {
+                        saveSettings(
+                            settings.copy(backgroundColor = it, transparentBackground = false)
+                        )
+                    }
                 )
                 Row(
                     modifier = Modifier
@@ -148,7 +154,15 @@ private fun ClockSettingsScreen() {
                 SettingDropdown(
                     title = "Font family",
                     selected = fontLabel(settings.fontFamily),
-                    options = listOf("Sans serif", "Serif", "Monospace"),
+                    options = listOf(
+                        "Sans serif",
+                        "Serif",
+                        "Monospace",
+                        "Condensed sans serif",
+                        "Black sans serif",
+                        "Casual",
+                        "Cursive"
+                    ),
                     onSelect = { saveSettings(settings.copy(fontFamily = fontValue(it))) }
                 )
                 SettingDropdown(
@@ -173,6 +187,46 @@ private fun ClockSettingsScreen() {
                     Switch(
                         checked = settings.autoSize,
                         onCheckedChange = { saveSettings(settings.copy(autoSize = it)) }
+                    )
+                }
+            }
+
+            SettingsSection(title = "Date") {
+                SettingDropdown(
+                    title = "Language",
+                    selected = dateLanguageLabel(settings.dateLanguage),
+                    options = listOf("English", "Hungarian"),
+                    onSelect = { saveSettings(settings.copy(dateLanguage = dateLanguageValue(it))) }
+                )
+                SettingDropdown(
+                    title = "Date format",
+                    selected = dateFormatLabel(settings.dateFormat),
+                    options = listOf("Compact", "Full", "Numeric"),
+                    onSelect = { saveSettings(settings.copy(dateFormat = dateFormatValue(it))) }
+                )
+                Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Date and weekday size", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            "${settings.dateTextSize} sp",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Slider(
+                        value = settings.dateTextSize.toFloat(),
+                        onValueChange = {
+                            saveSettings(
+                                settings.copy(dateTextSize = ClockSettings.normalizeDateTextSize(it.roundToInt()))
+                            )
+                        },
+                        valueRange = ClockSettings.MIN_DATE_TEXT_SIZE_SP.toFloat()..
+                            ClockSettings.MAX_DATE_TEXT_SIZE_SP.toFloat(),
+                        steps = 5
                     )
                 }
             }
@@ -210,10 +264,10 @@ private fun ClockSettingsScreen() {
 
 @Composable
 private fun ClockPreview(settings: ClockSettings) {
-    var now by remember { mutableStateOf(LocalTime.now()) }
+    var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) {
         while (true) {
-            now = LocalTime.now()
+            now = LocalDateTime.now()
             delay(1_000L)
         }
     }
@@ -240,18 +294,33 @@ private fun ClockPreview(settings: ClockSettings) {
             contentAlignment = Alignment.Center
         ) {
             val widthFit = maxWidth.value / 3.2f
-            val heightFit = maxHeight.value * 0.78f
-            Text(
-                text = now.format(DateTimeFormatter.ofPattern("HH:mm")),
-                color = ClockSettings.composeColor(settings.textColor),
-                fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
-                fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
-                fontSize = minOf(widthFit, heightFit).sp,
-                maxLines = 1,
-                softWrap = false,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
+            val heightFit = maxHeight.value * 0.68f
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),
+                    color = ClockSettings.composeColor(settings.textColor),
+                    fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
+                    fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
+                    fontSize = minOf(widthFit, heightFit).sp,
+                    maxLines = 1,
+                    softWrap = false,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                    text = ClockSettings.formatDate(settings, now.toLocalDate()),
+                    color = ClockSettings.composeColor(settings.textColor),
+                    fontSize = settings.dateTextSize.sp,
+                    maxLines = 1,
+                    softWrap = false,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
     }
 }
@@ -277,9 +346,7 @@ private fun SettingsSection(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun ColorPicker(title: String, color: Int, onColorChange: (Int) -> Unit) {
-    var hex by remember(color) {
-        mutableStateOf(String.format("#%06X", 0xFFFFFF and color))
-    }
+    var showCustomPicker by remember { mutableStateOf(false) }
     val palette = listOf(
         0xFFFFFFFF.toInt(), 0xFF111827.toInt(), 0xFF64748B.toInt(), 0xFFEF4444.toInt(),
         0xFFF97316.toInt(), 0xFFFACC15.toInt(), 0xFF22C55E.toInt(), 0xFF06B6D4.toInt(),
@@ -311,19 +378,126 @@ private fun ColorPicker(title: String, color: Int, onColorChange: (Int) -> Unit)
                 )
             }
         }
-        OutlinedTextField(
-            value = hex,
-            onValueChange = { input ->
-                val normalized = input.uppercase().filter { it == '#' || it in '0'..'9' || it in 'A'..'F' }
-                hex = normalized.take(7)
-                if (hex.matches(Regex("#[0-9A-F]{6}"))) {
-                    onColorChange(android.graphics.Color.parseColor(hex))
+        TextButton(onClick = { showCustomPicker = true }) {
+            Box(
+                modifier = Modifier
+                    .padding(end = 8.dp)
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(Color(color))
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            )
+            Text("Custom color")
+        }
+    }
+    if (showCustomPicker) {
+        ColorPickerDialog(
+            initialColor = color,
+            onDismiss = { showCustomPicker = false },
+            onColorSelected = {
+                onColorChange(it)
+                showCustomPicker = false
+            }
+        )
+    }
+}
+
+@Composable
+private fun ColorPickerDialog(
+    initialColor: Int,
+    onDismiss: () -> Unit,
+    onColorSelected: (Int) -> Unit
+) {
+    var selectedColor by remember(initialColor) { mutableIntStateOf(initialColor) }
+    var hex by remember(initialColor) {
+        mutableStateOf(String.format("#%06X", 0xFFFFFF and initialColor))
+    }
+    val red = android.graphics.Color.red(selectedColor)
+    val green = android.graphics.Color.green(selectedColor)
+    val blue = android.graphics.Color.blue(selectedColor)
+
+    fun updateColor(color: Int) {
+        selectedColor = color
+        hex = String.format("#%06X", 0xFFFFFF and color)
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Choose custom color") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(selectedColor))
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
+                    )
+                    Text(hex, style = MaterialTheme.typography.titleMedium)
                 }
-            },
-            label = { Text("Hex color") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
-            modifier = Modifier.fillMaxWidth()
+                ColorChannelSlider("Red", red) {
+                    updateColor(android.graphics.Color.rgb(it, green, blue))
+                }
+                ColorChannelSlider("Green", green) {
+                    updateColor(android.graphics.Color.rgb(red, it, blue))
+                }
+                ColorChannelSlider("Blue", blue) {
+                    updateColor(android.graphics.Color.rgb(red, green, it))
+                }
+                OutlinedTextField(
+                    value = hex,
+                    onValueChange = { input ->
+                        val normalized = input.uppercase()
+                            .filter { it == '#' || it in '0'..'9' || it in 'A'..'F' }
+                            .take(7)
+                        hex = normalized
+                        if (normalized.matches(Regex("#[0-9A-F]{6}"))) {
+                            selectedColor = android.graphics.Color.rgb(
+                                normalized.substring(1, 3).toInt(16),
+                                normalized.substring(3, 5).toInt(16),
+                                normalized.substring(5, 7).toInt(16)
+                            )
+                        }
+                    },
+                    label = { Text("Hex color") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    if (hex.matches(Regex("#[0-9A-F]{6}"))) onColorSelected(selectedColor)
+                },
+                enabled = hex.matches(Regex("#[0-9A-F]{6}"))
+            ) {
+                Text("Apply")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        }
+    )
+}
+
+@Composable
+private fun ColorChannelSlider(
+    channelName: String,
+    value: Int,
+    onValueChange: (Int) -> Unit
+) {
+    Column {
+        Text("$channelName: $value", style = MaterialTheme.typography.labelLarge)
+        Slider(
+            value = value.toFloat(),
+            onValueChange = { onValueChange(it.roundToInt().coerceIn(0, 255)) },
+            valueRange = 0f..255f
         )
     }
 }
@@ -369,13 +543,43 @@ private fun SettingDropdown(
 private fun fontLabel(value: String): String = when (value) {
     ClockSettings.FONT_SERIF -> "Serif"
     ClockSettings.FONT_MONO -> "Monospace"
+    ClockSettings.FONT_CONDENSED -> "Condensed sans serif"
+    ClockSettings.FONT_BLACK -> "Black sans serif"
+    ClockSettings.FONT_CASUAL -> "Casual"
+    ClockSettings.FONT_CURSIVE -> "Cursive"
     else -> "Sans serif"
 }
 
 private fun fontValue(label: String): String = when (label) {
     "Serif" -> ClockSettings.FONT_SERIF
     "Monospace" -> ClockSettings.FONT_MONO
+    "Condensed sans serif" -> ClockSettings.FONT_CONDENSED
+    "Black sans serif" -> ClockSettings.FONT_BLACK
+    "Casual" -> ClockSettings.FONT_CASUAL
+    "Cursive" -> ClockSettings.FONT_CURSIVE
     else -> ClockSettings.FONT_SANS
+}
+
+private fun dateLanguageLabel(value: String): String = when (value) {
+    ClockSettings.DATE_LANGUAGE_HUNGARIAN -> "Hungarian"
+    else -> "English"
+}
+
+private fun dateLanguageValue(label: String): String = when (label) {
+    "Hungarian" -> ClockSettings.DATE_LANGUAGE_HUNGARIAN
+    else -> ClockSettings.DATE_LANGUAGE_ENGLISH
+}
+
+private fun dateFormatLabel(value: String): String = when (value) {
+    ClockSettings.DATE_FORMAT_FULL -> "Full"
+    ClockSettings.DATE_FORMAT_NUMERIC -> "Numeric"
+    else -> "Compact"
+}
+
+private fun dateFormatValue(label: String): String = when (label) {
+    "Full" -> ClockSettings.DATE_FORMAT_FULL
+    "Numeric" -> ClockSettings.DATE_FORMAT_NUMERIC
+    else -> ClockSettings.DATE_FORMAT_COMPACT
 }
 
 private fun weightLabel(value: String): String = when (value) {

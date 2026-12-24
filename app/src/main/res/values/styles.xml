@@ -1,7 +1,8 @@
 <resources>
     <style name="WidgetClock">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
         <item name="android:gravity">center</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:singleLine">true</item>
@@ -9,32 +10,80 @@
         <item name="android:format12Hour">HH:mm</item>
         <item name="android:format24Hour">HH:mm</item>
         <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:visibility">gone</item>
     </style>
 
-    <style name="WidgetClock.Serif.Light" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
+    <style name="WidgetClock.Sans" parent="WidgetClock">
+        <item name="android:fontFamily">sans-serif</item>
     </style>
-    <style name="WidgetClock.Serif.Regular" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
+    <style name="WidgetClock.Sans.Light" parent="WidgetClock.Sans">
+        <item name="android:fontFamily">sans-serif-light</item>
     </style>
-    <style name="WidgetClock.Serif.Medium" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
+    <style name="WidgetClock.Sans.Regular" parent="WidgetClock.Sans" />
+    <style name="WidgetClock.Sans.Medium" parent="WidgetClock.Sans">
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
-    <style name="WidgetClock.Serif.Bold" parent="WidgetClock">
-        <item name="android:fontFamily">serif</item>
+    <style name="WidgetClock.Sans.Bold" parent="WidgetClock.Sans">
         <item name="android:textStyle">bold</item>
     </style>
-    <style name="WidgetClock.Mono.Light" parent="WidgetClock">
+
+    <style name="WidgetClock.Serif" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+    </style>
+    <style name="WidgetClock.Serif.Light" parent="WidgetClock.Serif" />
+    <style name="WidgetClock.Serif.Regular" parent="WidgetClock.Serif" />
+    <style name="WidgetClock.Serif.Medium" parent="WidgetClock.Serif" />
+    <style name="WidgetClock.Serif.Bold" parent="WidgetClock.Serif">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WidgetClock.Mono" parent="WidgetClock">
         <item name="android:fontFamily">monospace</item>
     </style>
-    <style name="WidgetClock.Mono.Regular" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
+    <style name="WidgetClock.Mono.Light" parent="WidgetClock.Mono" />
+    <style name="WidgetClock.Mono.Regular" parent="WidgetClock.Mono" />
+    <style name="WidgetClock.Mono.Medium" parent="WidgetClock.Mono" />
+    <style name="WidgetClock.Mono.Bold" parent="WidgetClock.Mono">
+        <item name="android:textStyle">bold</item>
     </style>
-    <style name="WidgetClock.Mono.Medium" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
+
+    <style name="WidgetClock.Condensed" parent="WidgetClock">
+        <item name="android:fontFamily">sans-serif-condensed</item>
     </style>
-    <style name="WidgetClock.Mono.Bold" parent="WidgetClock">
-        <item name="android:fontFamily">monospace</item>
+    <style name="WidgetClock.Condensed.Light" parent="WidgetClock.Condensed" />
+    <style name="WidgetClock.Condensed.Regular" parent="WidgetClock.Condensed" />
+    <style name="WidgetClock.Condensed.Medium" parent="WidgetClock.Condensed" />
+    <style name="WidgetClock.Condensed.Bold" parent="WidgetClock.Condensed">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WidgetClock.Black" parent="WidgetClock">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="WidgetClock.Black.Light" parent="WidgetClock.Black" />
+    <style name="WidgetClock.Black.Regular" parent="WidgetClock.Black" />
+    <style name="WidgetClock.Black.Medium" parent="WidgetClock.Black" />
+    <style name="WidgetClock.Black.Bold" parent="WidgetClock.Black">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WidgetClock.Casual" parent="WidgetClock">
+        <item name="android:fontFamily">casual</item>
+    </style>
+    <style name="WidgetClock.Casual.Light" parent="WidgetClock.Casual" />
+    <style name="WidgetClock.Casual.Regular" parent="WidgetClock.Casual" />
+    <style name="WidgetClock.Casual.Medium" parent="WidgetClock.Casual" />
+    <style name="WidgetClock.Casual.Bold" parent="WidgetClock.Casual">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WidgetClock.Cursive" parent="WidgetClock">
+        <item name="android:fontFamily">cursive</item>
+    </style>
+    <style name="WidgetClock.Cursive.Light" parent="WidgetClock.Cursive" />
+    <style name="WidgetClock.Cursive.Regular" parent="WidgetClock.Cursive" />
+    <style name="WidgetClock.Cursive.Medium" parent="WidgetClock.Cursive" />
+    <style name="WidgetClock.Cursive.Bold" parent="WidgetClock.Cursive">
         <item name="android:textStyle">bold</item>
     </style>
 </resources>
