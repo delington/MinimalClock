@@ -16,8 +16,8 @@ and a resizable Android AppWidget.
   adjustable.
 - Optional high-contrast contour around the clock time, chosen to contrast
   with the selected text color. It uses a centered, zero-offset soft halo with
-  a 1–4 px radius chosen by clock size, keeping the contour even around digits
-  in both the settings preview and widget.
+  a 4 px radius for smaller clocks and 9 px for larger clocks, keeping the
+  contour even around digits in both the settings preview and widget.
 - Text and background color selection from a palette or a custom HSV color
   picker with a 2D saturation/brightness palette, hue slider, color swatch,
   and six-digit hex entry. Changes are applied only when confirmed.

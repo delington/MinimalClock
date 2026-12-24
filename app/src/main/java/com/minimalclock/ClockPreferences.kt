@@ -42,6 +42,8 @@ data class ClockSettings(
         const val MIN_BACKGROUND_OPACITY = 0
         const val MAX_BACKGROUND_OPACITY = 100
         const val DEFAULT_BACKGROUND_OPACITY = MIN_BACKGROUND_OPACITY
+        const val SMALL_OUTLINE_RADIUS_PX = 4
+        const val LARGE_OUTLINE_RADIUS_PX = 9
 
         val FONT_FAMILIES = listOf(
             FONT_SANS,
@@ -133,12 +135,8 @@ data class ClockSettings(
         fun normalizeBackgroundOpacity(opacity: Int): Int =
             opacity.coerceIn(MIN_BACKGROUND_OPACITY, MAX_BACKGROUND_OPACITY)
 
-        fun outlineRadiusPx(textSizeSp: Float): Int = when {
-            textSizeSp < 32f -> 1
-            textSizeSp < 64f -> 2
-            textSizeSp < 96f -> 3
-            else -> 4
-        }
+        fun outlineRadiusPx(textSizeSp: Float): Int =
+            if (textSizeSp < 48f) SMALL_OUTLINE_RADIUS_PX else LARGE_OUTLINE_RADIUS_PX
 
         fun resolveBackgroundOpacity(
             savedOpacity: Int?,

@@ -64,6 +64,133 @@ class ClockWidgetProvider : AppWidgetProvider() {
             R.id.clock_cursive_light, R.id.clock_cursive_regular, R.id.clock_cursive_medium, R.id.clock_cursive_bold
         )
 
+        private val blackSmallOutlineClockIds = listOf(
+            R.id.clock_outline_black_small_sans_light,
+            R.id.clock_outline_black_small_sans_regular,
+            R.id.clock_outline_black_small_sans_medium,
+            R.id.clock_outline_black_small_sans_bold,
+            R.id.clock_outline_black_small_serif_light,
+            R.id.clock_outline_black_small_serif_regular,
+            R.id.clock_outline_black_small_serif_medium,
+            R.id.clock_outline_black_small_serif_bold,
+            R.id.clock_outline_black_small_mono_light,
+            R.id.clock_outline_black_small_mono_regular,
+            R.id.clock_outline_black_small_mono_medium,
+            R.id.clock_outline_black_small_mono_bold,
+            R.id.clock_outline_black_small_condensed_light,
+            R.id.clock_outline_black_small_condensed_regular,
+            R.id.clock_outline_black_small_condensed_medium,
+            R.id.clock_outline_black_small_condensed_bold,
+            R.id.clock_outline_black_small_black_light,
+            R.id.clock_outline_black_small_black_regular,
+            R.id.clock_outline_black_small_black_medium,
+            R.id.clock_outline_black_small_black_bold,
+            R.id.clock_outline_black_small_casual_light,
+            R.id.clock_outline_black_small_casual_regular,
+            R.id.clock_outline_black_small_casual_medium,
+            R.id.clock_outline_black_small_casual_bold,
+            R.id.clock_outline_black_small_cursive_light,
+            R.id.clock_outline_black_small_cursive_regular,
+            R.id.clock_outline_black_small_cursive_medium,
+            R.id.clock_outline_black_small_cursive_bold
+        )
+
+        private val blackLargeOutlineClockIds = listOf(
+            R.id.clock_outline_black_large_sans_light,
+            R.id.clock_outline_black_large_sans_regular,
+            R.id.clock_outline_black_large_sans_medium,
+            R.id.clock_outline_black_large_sans_bold,
+            R.id.clock_outline_black_large_serif_light,
+            R.id.clock_outline_black_large_serif_regular,
+            R.id.clock_outline_black_large_serif_medium,
+            R.id.clock_outline_black_large_serif_bold,
+            R.id.clock_outline_black_large_mono_light,
+            R.id.clock_outline_black_large_mono_regular,
+            R.id.clock_outline_black_large_mono_medium,
+            R.id.clock_outline_black_large_mono_bold,
+            R.id.clock_outline_black_large_condensed_light,
+            R.id.clock_outline_black_large_condensed_regular,
+            R.id.clock_outline_black_large_condensed_medium,
+            R.id.clock_outline_black_large_condensed_bold,
+            R.id.clock_outline_black_large_black_light,
+            R.id.clock_outline_black_large_black_regular,
+            R.id.clock_outline_black_large_black_medium,
+            R.id.clock_outline_black_large_black_bold,
+            R.id.clock_outline_black_large_casual_light,
+            R.id.clock_outline_black_large_casual_regular,
+            R.id.clock_outline_black_large_casual_medium,
+            R.id.clock_outline_black_large_casual_bold,
+            R.id.clock_outline_black_large_cursive_light,
+            R.id.clock_outline_black_large_cursive_regular,
+            R.id.clock_outline_black_large_cursive_medium,
+            R.id.clock_outline_black_large_cursive_bold
+        )
+
+        private val whiteSmallOutlineClockIds = listOf(
+            R.id.clock_outline_white_small_sans_light,
+            R.id.clock_outline_white_small_sans_regular,
+            R.id.clock_outline_white_small_sans_medium,
+            R.id.clock_outline_white_small_sans_bold,
+            R.id.clock_outline_white_small_serif_light,
+            R.id.clock_outline_white_small_serif_regular,
+            R.id.clock_outline_white_small_serif_medium,
+            R.id.clock_outline_white_small_serif_bold,
+            R.id.clock_outline_white_small_mono_light,
+            R.id.clock_outline_white_small_mono_regular,
+            R.id.clock_outline_white_small_mono_medium,
+            R.id.clock_outline_white_small_mono_bold,
+            R.id.clock_outline_white_small_condensed_light,
+            R.id.clock_outline_white_small_condensed_regular,
+            R.id.clock_outline_white_small_condensed_medium,
+            R.id.clock_outline_white_small_condensed_bold,
+            R.id.clock_outline_white_small_black_light,
+            R.id.clock_outline_white_small_black_regular,
+            R.id.clock_outline_white_small_black_medium,
+            R.id.clock_outline_white_small_black_bold,
+            R.id.clock_outline_white_small_casual_light,
+            R.id.clock_outline_white_small_casual_regular,
+            R.id.clock_outline_white_small_casual_medium,
+            R.id.clock_outline_white_small_casual_bold,
+            R.id.clock_outline_white_small_cursive_light,
+            R.id.clock_outline_white_small_cursive_regular,
+            R.id.clock_outline_white_small_cursive_medium,
+            R.id.clock_outline_white_small_cursive_bold
+        )
+
+        private val whiteLargeOutlineClockIds = listOf(
+            R.id.clock_outline_white_large_sans_light,
+            R.id.clock_outline_white_large_sans_regular,
+            R.id.clock_outline_white_large_sans_medium,
+            R.id.clock_outline_white_large_sans_bold,
+            R.id.clock_outline_white_large_serif_light,
+            R.id.clock_outline_white_large_serif_regular,
+            R.id.clock_outline_white_large_serif_medium,
+            R.id.clock_outline_white_large_serif_bold,
+            R.id.clock_outline_white_large_mono_light,
+            R.id.clock_outline_white_large_mono_regular,
+            R.id.clock_outline_white_large_mono_medium,
+            R.id.clock_outline_white_large_mono_bold,
+            R.id.clock_outline_white_large_condensed_light,
+            R.id.clock_outline_white_large_condensed_regular,
+            R.id.clock_outline_white_large_condensed_medium,
+            R.id.clock_outline_white_large_condensed_bold,
+            R.id.clock_outline_white_large_black_light,
+            R.id.clock_outline_white_large_black_regular,
+            R.id.clock_outline_white_large_black_medium,
+            R.id.clock_outline_white_large_black_bold,
+            R.id.clock_outline_white_large_casual_light,
+            R.id.clock_outline_white_large_casual_regular,
+            R.id.clock_outline_white_large_casual_medium,
+            R.id.clock_outline_white_large_casual_bold,
+            R.id.clock_outline_white_large_cursive_light,
+            R.id.clock_outline_white_large_cursive_regular,
+            R.id.clock_outline_white_large_cursive_medium,
+            R.id.clock_outline_white_large_cursive_bold
+        )
+
+        private val allClockIds = clockIds + blackSmallOutlineClockIds +
+            blackLargeOutlineClockIds + whiteSmallOutlineClockIds + whiteLargeOutlineClockIds
+
         fun refreshAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val provider = ComponentName(context, ClockWidgetProvider::class.java)
@@ -106,14 +233,6 @@ class ClockWidgetProvider : AppWidgetProvider() {
                 settings.dateTextSize.toFloat()
             )
 
-            val selectedClock = clockId(settings.fontFamily, settings.fontWeight)
-            val selectedClockIndex = clockIds.indexOf(selectedClock)
-            clockIds.forEachIndexed { index, id ->
-                views.setViewVisibility(
-                    id,
-                    if (index == selectedClockIndex) View.VISIBLE else View.GONE
-                )
-            }
             val textSize = if (settings.autoSize) {
                 calculateTextSizeSp(
                     widthDp,
@@ -126,15 +245,24 @@ class ClockWidgetProvider : AppWidgetProvider() {
             } else {
                 FIXED_TEXT_SIZE_SP
             }
-            views.setTextViewTextSize(selectedClock, TypedValue.COMPLEX_UNIT_SP, textSize)
-            views.setTextColor(selectedClock, settings.textColor)
-            if (settings.outlineEnabled) {
-                views.setInt(
-                    selectedClock,
-                    "setTextAppearance",
-                    outlineTextAppearance(settings.textColor, textSize)
+            val selectedClock = if (settings.outlineEnabled) {
+                outlineClockId(
+                    settings.fontFamily,
+                    settings.fontWeight,
+                    settings.textColor,
+                    textSize
+                )
+            } else {
+                clockId(settings.fontFamily, settings.fontWeight)
+            }
+            allClockIds.forEach { id ->
+                views.setViewVisibility(
+                    id,
+                    if (id == selectedClock) View.VISIBLE else View.GONE
                 )
             }
+            views.setTextViewTextSize(selectedClock, TypedValue.COMPLEX_UNIT_SP, textSize)
+            views.setTextColor(selectedClock, settings.textColor)
             val settingsIntent = Intent(context, SettingsActivity::class.java)
             val settingsPendingIntent = PendingIntent.getActivity(
                 context,
@@ -223,30 +351,24 @@ class ClockWidgetProvider : AppWidgetProvider() {
             return clockIds[familyIndex * WEIGHTS_PER_FAMILY + weightIndex]
         }
 
-        private fun outlineTextAppearance(textColor: Int, textSizeSp: Float): Int {
+        private fun outlineClockId(
+            family: String,
+            weight: String,
+            textColor: Int,
+            textSizeSp: Float
+        ): Int {
+            val familyIndex = ClockSettings.FONT_FAMILIES.indexOf(family).coerceAtLeast(0)
+            val weightIndex = ClockSettings.FONT_WEIGHTS.indexOf(weight).coerceAtLeast(0)
+            val clockIndex = familyIndex * WEIGHTS_PER_FAMILY + weightIndex
             val isBlackOutline =
                 ClockSettings.outlineColor(textColor) == android.graphics.Color.BLACK
-            return when (ClockSettings.outlineRadiusPx(textSizeSp)) {
-                1 -> if (isBlackOutline) {
-                    R.style.WidgetClock_Outline_Black_Small
-                } else {
-                    R.style.WidgetClock_Outline_White_Small
-                }
-                2 -> if (isBlackOutline) {
-                    R.style.WidgetClock_Outline_Black_Medium
-                } else {
-                    R.style.WidgetClock_Outline_White_Medium
-                }
-                3 -> if (isBlackOutline) {
-                    R.style.WidgetClock_Outline_Black_Large
-                } else {
-                    R.style.WidgetClock_Outline_White_Large
-                }
-                else -> if (isBlackOutline) {
-                    R.style.WidgetClock_Outline_Black_ExtraLarge
-                } else {
-                    R.style.WidgetClock_Outline_White_ExtraLarge
-                }
+            val isLargeOutline =
+                ClockSettings.outlineRadiusPx(textSizeSp) == ClockSettings.LARGE_OUTLINE_RADIUS_PX
+            return when {
+                isBlackOutline && isLargeOutline -> blackLargeOutlineClockIds[clockIndex]
+                isBlackOutline -> blackSmallOutlineClockIds[clockIndex]
+                isLargeOutline -> whiteLargeOutlineClockIds[clockIndex]
+                else -> whiteSmallOutlineClockIds[clockIndex]
             }
         }
 
