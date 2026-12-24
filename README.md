@@ -15,8 +15,9 @@ and a resizable Android AppWidget.
   100% (opaque); the default is fully transparent. Rounded corners are
   adjustable.
 - Optional high-contrast contour around the clock time, chosen to contrast
-  with the selected text color. The contour scales with the clock and uses a
-  larger text layer in both the settings preview and widget.
+  with the selected text color. It uses a centered, zero-offset soft halo with
+  a 1–4 px radius chosen by clock size, keeping the contour even around digits
+  in both the settings preview and widget.
 - Text and background color selection from a palette or a custom HSV color
   picker with a 2D saturation/brightness palette, hue slider, color swatch,
   and six-digit hex entry. Changes are applied only when confirmed.
@@ -161,6 +162,8 @@ install, and launch the app on a selected physical device.
   approximation, not an exact rendering of every launcher size.
 - The fixed-size option uses 56 sp. Text appearance and font availability can
   vary by Android version and device.
+- The widget contour is a soft text halo rather than a crisp stroke, using the
+  shadow rendering available to the standard `RemoteViews` `TextClock`.
 - On Android versions before API 28, some font-weight choices are not
   independently representable; the view resources fall back to platform
   typeface styles.

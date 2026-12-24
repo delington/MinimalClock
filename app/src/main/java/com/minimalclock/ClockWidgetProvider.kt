@@ -64,23 +64,6 @@ class ClockWidgetProvider : AppWidgetProvider() {
             R.id.clock_cursive_light, R.id.clock_cursive_regular, R.id.clock_cursive_medium, R.id.clock_cursive_bold
         )
 
-        private val outlineClockIds = listOf(
-            R.id.clock_outline_sans_light, R.id.clock_outline_sans_regular,
-            R.id.clock_outline_sans_medium, R.id.clock_outline_sans_bold,
-            R.id.clock_outline_serif_light, R.id.clock_outline_serif_regular,
-            R.id.clock_outline_serif_medium, R.id.clock_outline_serif_bold,
-            R.id.clock_outline_mono_light, R.id.clock_outline_mono_regular,
-            R.id.clock_outline_mono_medium, R.id.clock_outline_mono_bold,
-            R.id.clock_outline_condensed_light, R.id.clock_outline_condensed_regular,
-            R.id.clock_outline_condensed_medium, R.id.clock_outline_condensed_bold,
-            R.id.clock_outline_black_light, R.id.clock_outline_black_regular,
-            R.id.clock_outline_black_medium, R.id.clock_outline_black_bold,
-            R.id.clock_outline_casual_light, R.id.clock_outline_casual_regular,
-            R.id.clock_outline_casual_medium, R.id.clock_outline_casual_bold,
-            R.id.clock_outline_cursive_light, R.id.clock_outline_cursive_regular,
-            R.id.clock_outline_cursive_medium, R.id.clock_outline_cursive_bold
-        )
-
         fun refreshAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val provider = ComponentName(context, ClockWidgetProvider::class.java)
@@ -130,14 +113,6 @@ class ClockWidgetProvider : AppWidgetProvider() {
                     id,
                     if (index == selectedClockIndex) View.VISIBLE else View.GONE
                 )
-                views.setViewVisibility(
-                    outlineClockIds[index],
-                    if (settings.outlineEnabled && index == selectedClockIndex) {
-                        View.VISIBLE
-                    } else {
-                        View.GONE
-                    }
-                )
             }
             val textSize = if (settings.autoSize) {
                 calculateTextSizeSp(
@@ -154,14 +129,10 @@ class ClockWidgetProvider : AppWidgetProvider() {
             views.setTextViewTextSize(selectedClock, TypedValue.COMPLEX_UNIT_SP, textSize)
             views.setTextColor(selectedClock, settings.textColor)
             if (settings.outlineEnabled) {
-                views.setTextViewTextSize(
-                    outlineClockIds[selectedClockIndex],
-                    TypedValue.COMPLEX_UNIT_SP,
-                    textSize * OUTLINE_TEXT_SIZE_FACTOR
-                )
-                views.setTextColor(
-                    outlineClockIds[selectedClockIndex],
-                    ClockSettings.outlineColor(settings.textColor)
+                views.setInt(
+                    selectedClock,
+                    "setTextAppearance",
+                    outlineTextAppearance(settings.textColor, textSize)
                 )
             }
             val settingsIntent = Intent(context, SettingsActivity::class.java)
@@ -252,6 +223,33 @@ class ClockWidgetProvider : AppWidgetProvider() {
             return clockIds[familyIndex * WEIGHTS_PER_FAMILY + weightIndex]
         }
 
+        private fun outlineTextAppearance(textColor: Int, textSizeSp: Float): Int {
+            val isBlackOutline =
+                ClockSettings.outlineColor(textColor) == android.graphics.Color.BLACK
+            return when (ClockSettings.outlineRadiusPx(textSizeSp)) {
+                1 -> if (isBlackOutline) {
+                    R.style.WidgetClock_Outline_Black_Small
+                } else {
+                    R.style.WidgetClock_Outline_White_Small
+                }
+                2 -> if (isBlackOutline) {
+                    R.style.WidgetClock_Outline_Black_Medium
+                } else {
+                    R.style.WidgetClock_Outline_White_Medium
+                }
+                3 -> if (isBlackOutline) {
+                    R.style.WidgetClock_Outline_Black_Large
+                } else {
+                    R.style.WidgetClock_Outline_White_Large
+                }
+                else -> if (isBlackOutline) {
+                    R.style.WidgetClock_Outline_Black_ExtraLarge
+                } else {
+                    R.style.WidgetClock_Outline_White_ExtraLarge
+                }
+            }
+        }
+
         private fun typefaceFor(family: String, weight: String): Typeface {
             val typefaceFamily = ClockSettings.typefaceFamily(family)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -289,7 +287,6 @@ class ClockWidgetProvider : AppWidgetProvider() {
         private const val FIXED_TEXT_SIZE_SP = 56f
         private const val MIN_TEXT_SIZE_SP = 8f
         private const val MAX_TEXT_SIZE_SP = 180f
-        private const val OUTLINE_TEXT_SIZE_FACTOR = 1.08f
         private const val SAMPLE_TIME = "88:88"
         private const val WEIGHTS_PER_FAMILY = 4
         private const val ACTION_DATE_REFRESH = "com.minimalclock.ACTION_DATE_REFRESH"

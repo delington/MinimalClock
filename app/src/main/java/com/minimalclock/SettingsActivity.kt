@@ -57,9 +57,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -334,30 +336,30 @@ private fun ClockPreview(settings: ClockSettings) {
             ) {
                 val time = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
                 val timeSize = minOf(widthFit, heightFit)
+                val timeStyle = if (settings.outlineEnabled) {
+                    TextStyle(
+                        shadow = Shadow(
+                            color = ClockSettings.composeColor(
+                                ClockSettings.outlineColor(settings.textColor)
+                            ),
+                            offset = Offset.Zero,
+                            blurRadius = ClockSettings.outlineRadiusPx(timeSize).toFloat()
+                        )
+                    )
+                } else {
+                    TextStyle.Default
+                }
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (settings.outlineEnabled) {
-                        Text(
-                            text = time,
-                            color = ClockSettings.composeColor(
-                                ClockSettings.outlineColor(settings.textColor)
-                            ),
-                            fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
-                            fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
-                            fontSize = (timeSize * OUTLINE_TEXT_SIZE_FACTOR).sp,
-                            maxLines = 1,
-                            softWrap = false,
-                            textAlign = TextAlign.Center
-                        )
-                    }
                     Text(
                         text = time,
                         color = ClockSettings.composeColor(settings.textColor),
                         fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
                         fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
                         fontSize = timeSize.sp,
+                        style = timeStyle,
                         maxLines = 1,
                         softWrap = false,
                         textAlign = TextAlign.Center,
@@ -377,8 +379,6 @@ private fun ClockPreview(settings: ClockSettings) {
         }
     }
 }
-
-private const val OUTLINE_TEXT_SIZE_FACTOR = 1.08f
 
 @Composable
 private fun SettingsSection(title: String, content: @Composable () -> Unit) {

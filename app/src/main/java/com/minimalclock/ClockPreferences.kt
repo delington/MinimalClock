@@ -133,6 +133,13 @@ data class ClockSettings(
         fun normalizeBackgroundOpacity(opacity: Int): Int =
             opacity.coerceIn(MIN_BACKGROUND_OPACITY, MAX_BACKGROUND_OPACITY)
 
+        fun outlineRadiusPx(textSizeSp: Float): Int = when {
+            textSizeSp < 32f -> 1
+            textSizeSp < 64f -> 2
+            textSizeSp < 96f -> 3
+            else -> 4
+        }
+
         fun resolveBackgroundOpacity(
             savedOpacity: Int?,
             legacyTransparentBackground: Boolean?
