@@ -121,9 +121,7 @@ private fun ClockSettingsScreen() {
                     title = "Background color",
                     color = settings.backgroundColor,
                     onColorChange = {
-                        saveSettings(
-                            settings.copy(backgroundColor = it, transparentBackground = false)
-                        )
+                        saveSettings(settings.copy(backgroundColor = it))
                     }
                 )
                 Row(
@@ -134,18 +132,46 @@ private fun ClockSettingsScreen() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("Transparent background", style = MaterialTheme.typography.bodyLarge)
+                        Text("Clock outline", style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Let your wallpaper show through",
+                            "Add a contrasting contour around the time",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Switch(
-                        checked = settings.transparentBackground,
+                        checked = settings.outlineEnabled,
                         onCheckedChange = {
-                            saveSettings(settings.copy(transparentBackground = it))
+                            saveSettings(settings.copy(outlineEnabled = it))
                         }
+                    )
+                }
+                Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Background opacity", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            "${settings.backgroundOpacity}%",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Slider(
+                        value = settings.backgroundOpacity.toFloat(),
+                        onValueChange = {
+                            saveSettings(
+                                settings.copy(
+                                    backgroundOpacity =
+                                        ClockSettings.normalizeBackgroundOpacity(it.roundToInt())
+                                )
+                            )
+                        },
+                        valueRange = ClockSettings.MIN_BACKGROUND_OPACITY.toFloat()..
+                            ClockSettings.MAX_BACKGROUND_OPACITY.toFloat(),
+                        steps = 99
                     )
                 }
             }
@@ -271,11 +297,8 @@ private fun ClockPreview(settings: ClockSettings) {
             delay(1_000L)
         }
     }
-    val background = if (settings.transparentBackground) {
-        Color.Transparent
-    } else {
-        ClockSettings.composeColor(settings.backgroundColor)
-    }
+    val background = ClockSettings.composeColor(settings.backgroundColor)
+        .copy(alpha = settings.backgroundOpacity / 100f)
     val radius = settings.cornerRadius.dp
     Card(
         modifier = Modifier
@@ -283,7 +306,7 @@ private fun ClockPreview(settings: ClockSettings) {
             .height(150.dp),
         shape = RoundedCornerShape(radius),
         colors = CardDefaults.cardColors(containerColor = background),
-        border = if (settings.transparentBackground) {
+        border = if (settings.backgroundOpacity == ClockSettings.MIN_BACKGROUND_OPACITY) {
             BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         } else {
             null
@@ -300,17 +323,38 @@ private fun ClockPreview(settings: ClockSettings) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Text(
-                    text = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),
-                    color = ClockSettings.composeColor(settings.textColor),
-                    fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
-                    fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
-                    fontSize = minOf(widthFit, heightFit).sp,
-                    maxLines = 1,
-                    softWrap = false,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                val time = now.format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                val timeSize = minOf(widthFit, heightFit)
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (settings.outlineEnabled) {
+                        Text(
+                            text = time,
+                            color = ClockSettings.composeColor(
+                                ClockSettings.outlineColor(settings.textColor)
+                            ),
+                            fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
+                            fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
+                            fontSize = (timeSize + OUTLINE_EXTRA_TEXT_SIZE_SP).sp,
+                            maxLines = 1,
+                            softWrap = false,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                    Text(
+                        text = time,
+                        color = ClockSettings.composeColor(settings.textColor),
+                        fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
+                        fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
+                        fontSize = timeSize.sp,
+                        maxLines = 1,
+                        softWrap = false,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
                 Text(
                     text = ClockSettings.formatDate(settings, now.toLocalDate()),
                     color = ClockSettings.composeColor(settings.textColor),
@@ -324,6 +368,8 @@ private fun ClockPreview(settings: ClockSettings) {
         }
     }
 }
+
+private const val OUTLINE_EXTRA_TEXT_SIZE_SP = 2f
 
 @Composable
 private fun SettingsSection(title: String, content: @Composable () -> Unit) {

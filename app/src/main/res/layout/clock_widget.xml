@@ -18,6 +18,130 @@
         android:gravity="center"
         android:orientation="vertical">
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+        <TextClock
+            android:id="@+id/clock_outline_sans_light"
+            style="@style/WidgetClock.Sans.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_sans_regular"
+            style="@style/WidgetClock.Sans.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_sans_medium"
+            style="@style/WidgetClock.Sans.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_sans_bold"
+            style="@style/WidgetClock.Sans.Bold"
+            android:visibility="gone" />
+
+        <TextClock
+            android:id="@+id/clock_outline_serif_light"
+            style="@style/WidgetClock.Serif.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_serif_regular"
+            style="@style/WidgetClock.Serif.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_serif_medium"
+            style="@style/WidgetClock.Serif.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_serif_bold"
+            style="@style/WidgetClock.Serif.Bold"
+            android:visibility="gone" />
+
+        <TextClock
+            android:id="@+id/clock_outline_mono_light"
+            style="@style/WidgetClock.Mono.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_mono_regular"
+            style="@style/WidgetClock.Mono.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_mono_medium"
+            style="@style/WidgetClock.Mono.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_mono_bold"
+            style="@style/WidgetClock.Mono.Bold"
+            android:visibility="gone" />
+
+        <TextClock
+            android:id="@+id/clock_outline_condensed_light"
+            style="@style/WidgetClock.Condensed.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_condensed_regular"
+            style="@style/WidgetClock.Condensed.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_condensed_medium"
+            style="@style/WidgetClock.Condensed.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_condensed_bold"
+            style="@style/WidgetClock.Condensed.Bold"
+            android:visibility="gone" />
+
+        <TextClock
+            android:id="@+id/clock_outline_black_light"
+            style="@style/WidgetClock.Black.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_black_regular"
+            style="@style/WidgetClock.Black.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_black_medium"
+            style="@style/WidgetClock.Black.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_black_bold"
+            style="@style/WidgetClock.Black.Bold"
+            android:visibility="gone" />
+
+        <TextClock
+            android:id="@+id/clock_outline_casual_light"
+            style="@style/WidgetClock.Casual.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_casual_regular"
+            style="@style/WidgetClock.Casual.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_casual_medium"
+            style="@style/WidgetClock.Casual.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_casual_bold"
+            style="@style/WidgetClock.Casual.Bold"
+            android:visibility="gone" />
+
+        <TextClock
+            android:id="@+id/clock_outline_cursive_light"
+            style="@style/WidgetClock.Cursive.Light"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_cursive_regular"
+            style="@style/WidgetClock.Cursive.Regular"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_cursive_medium"
+            style="@style/WidgetClock.Cursive.Medium"
+            android:visibility="gone" />
+        <TextClock
+            android:id="@+id/clock_outline_cursive_bold"
+            style="@style/WidgetClock.Cursive.Bold"
+            android:visibility="gone" />
+
         <TextClock
             android:id="@+id/clock_sans_light"
             style="@style/WidgetClock.Sans.Light" />
@@ -108,6 +232,8 @@
         <TextClock
             android:id="@+id/clock_cursive_bold"
             style="@style/WidgetClock.Cursive.Bold" />
+
+        </FrameLayout>
 
         <TextView
             android:id="@+id/widget_date"

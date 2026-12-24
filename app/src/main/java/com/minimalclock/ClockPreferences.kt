@@ -9,7 +9,8 @@ import java.util.Locale
 data class ClockSettings(
     val textColor: Int = android.graphics.Color.WHITE,
     val backgroundColor: Int = android.graphics.Color.rgb(24, 31, 42),
-    val transparentBackground: Boolean = true,
+    val backgroundOpacity: Int = DEFAULT_BACKGROUND_OPACITY,
+    val outlineEnabled: Boolean = false,
     val fontFamily: String = FONT_SANS,
     val fontWeight: String = WEIGHT_LIGHT,
     val dateLanguage: String = DATE_LANGUAGE_ENGLISH,
@@ -38,6 +39,9 @@ data class ClockSettings(
         const val MIN_DATE_TEXT_SIZE_SP = 12
         const val MAX_DATE_TEXT_SIZE_SP = 24
         const val DEFAULT_DATE_TEXT_SIZE_SP = 16
+        const val MIN_BACKGROUND_OPACITY = 0
+        const val MAX_BACKGROUND_OPACITY = 100
+        const val DEFAULT_BACKGROUND_OPACITY = MIN_BACKGROUND_OPACITY
 
         val FONT_FAMILIES = listOf(
             FONT_SANS,
@@ -68,13 +72,24 @@ data class ClockSettings(
                 KEY_DATE_FORMAT,
                 DATE_FORMAT_COMPACT
             ) ?: DATE_FORMAT_COMPACT
+            val savedBackgroundOpacity = preferences.getInt(KEY_BACKGROUND_OPACITY, -1)
+                .takeIf { preferences.contains(KEY_BACKGROUND_OPACITY) }
+            val legacyTransparentBackground = preferences.getBoolean(KEY_TRANSPARENT, true)
+                .takeIf {
+                    !preferences.contains(KEY_BACKGROUND_OPACITY) &&
+                        preferences.contains(KEY_TRANSPARENT)
+                }
             return ClockSettings(
                 textColor = preferences.getInt(KEY_TEXT_COLOR, android.graphics.Color.WHITE),
                 backgroundColor = preferences.getInt(
                     KEY_BACKGROUND_COLOR,
                     android.graphics.Color.rgb(24, 31, 42)
                 ),
-                transparentBackground = preferences.getBoolean(KEY_TRANSPARENT, true),
+                backgroundOpacity = resolveBackgroundOpacity(
+                    savedBackgroundOpacity,
+                    legacyTransparentBackground
+                ),
+                outlineEnabled = preferences.getBoolean(KEY_OUTLINE_ENABLED, false),
                 fontFamily = savedFontFamily.takeIf { it in FONT_FAMILIES } ?: FONT_SANS,
                 fontWeight = savedFontWeight.takeIf { it in FONT_WEIGHTS } ?: WEIGHT_LIGHT,
                 dateLanguage = savedDateLanguage.takeIf {
@@ -96,7 +111,12 @@ data class ClockSettings(
                 .edit()
                 .putInt(KEY_TEXT_COLOR, settings.textColor)
                 .putInt(KEY_BACKGROUND_COLOR, settings.backgroundColor)
-                .putBoolean(KEY_TRANSPARENT, settings.transparentBackground)
+                .putInt(
+                    KEY_BACKGROUND_OPACITY,
+                    normalizeBackgroundOpacity(settings.backgroundOpacity)
+                )
+                .putBoolean(KEY_OUTLINE_ENABLED, settings.outlineEnabled)
+                .remove(KEY_TRANSPARENT)
                 .putString(KEY_FONT_FAMILY, settings.fontFamily)
                 .putString(KEY_FONT_WEIGHT, settings.fontWeight)
                 .putString(KEY_DATE_LANGUAGE, settings.dateLanguage)
@@ -109,6 +129,29 @@ data class ClockSettings(
 
         fun normalizeDateTextSize(size: Int): Int =
             size.coerceIn(MIN_DATE_TEXT_SIZE_SP, MAX_DATE_TEXT_SIZE_SP)
+
+        fun normalizeBackgroundOpacity(opacity: Int): Int =
+            opacity.coerceIn(MIN_BACKGROUND_OPACITY, MAX_BACKGROUND_OPACITY)
+
+        fun resolveBackgroundOpacity(
+            savedOpacity: Int?,
+            legacyTransparentBackground: Boolean?
+        ): Int {
+            val opacity = savedOpacity ?: when (legacyTransparentBackground) {
+                true -> MIN_BACKGROUND_OPACITY
+                false -> MAX_BACKGROUND_OPACITY
+                null -> DEFAULT_BACKGROUND_OPACITY
+            }
+            return normalizeBackgroundOpacity(opacity)
+        }
+
+        fun outlineColor(textColor: Int): Int {
+            val red = (textColor shr 16) and 0xff
+            val green = (textColor shr 8) and 0xff
+            val blue = textColor and 0xff
+            val brightness = (0.299f * red) + (0.587f * green) + (0.114f * blue)
+            return if (brightness >= 127.5f) 0xff000000.toInt() else 0xffffffff.toInt()
+        }
 
         fun composeFontFamily(family: String): androidx.compose.ui.text.font.FontFamily =
             androidx.compose.ui.text.font.FontFamily(
@@ -153,6 +196,9 @@ data class ClockSettings(
         private const val PREFERENCES_NAME = "minimal_clock_settings"
         private const val KEY_TEXT_COLOR = "text_color"
         private const val KEY_BACKGROUND_COLOR = "background_color"
+        private const val KEY_BACKGROUND_OPACITY = "background_opacity"
+        private const val KEY_OUTLINE_ENABLED = "outline_enabled"
+        // Retained only to migrate existing installations to the opacity setting.
         private const val KEY_TRANSPARENT = "transparent_background"
         private const val KEY_FONT_FAMILY = "font_family"
         private const val KEY_FONT_WEIGHT = "font_weight"

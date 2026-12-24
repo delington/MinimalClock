@@ -12,8 +12,10 @@ in this project folder yet.
 - Single-module Kotlin Android project with Gradle Wrapper.
 - Material 3 Compose settings screen and live clock preview.
 - Text and background color selection with palette and custom RGB controls,
-  transparent background toggle, font family and weight selection,
+  adjustable background-opacity slider, font family and weight selection,
   corner-radius slider, and auto-size toggle.
+- Optional high-contrast contour around the clock time, reflected in the live
+  preview and home-screen widget.
 - Seven selectable built-in font families, with four weight choices.
 - Widget tap opens the settings activity.
 - Localized date and weekday line with English/Hungarian language, three date
@@ -21,7 +23,7 @@ in this project folder yet.
   displayed date current.
 - Shared settings model and persistence with Android `SharedPreferences`.
 - Resizable standard Android AppWidget using `RemoteViews` and `TextClock`.
-- `HH:mm` display, transparent/solid rounded background, and measured automatic
+- `HH:mm` display, adjustable-opacity rounded background, and measured automatic
   font sizing.
 - Immediate refresh of existing widgets after settings changes.
 - Handling for widget updates, widget resize, system time/time-zone changes,
@@ -43,8 +45,8 @@ None recorded.
   implementations; actual spacing and resize behavior can vary.
 - The settings preview is a fixed-size approximation, and widget auto-sizing
   measures a sample string against reported minimum widget dimensions.
-- Date and weekday text size can be adjusted from 12 to 24 sp; selecting a
-  background color switches the widget to solid-background mode.
+- Date and weekday text size can be adjusted from 12 to 24 sp; background
+  opacity independently controls how much of the selected color is shown.
 - API 26–27 do not provide all the serif/monospace font-weight variations
   represented in the settings UI.
 - Font availability and weight rendering can vary by Android version and
@@ -62,7 +64,6 @@ committed as requirements:
 - Add automated tests and validate widget placement/resizing on real devices
   and several launcher implementations.
 - Improve the preview and test automatic sizing across widget aspect ratios.
-- Add optional alpha control for the solid background if desired.
 - Review accessibility and localization.
 - Define a release-signing and distribution process if the app is to be
   published.

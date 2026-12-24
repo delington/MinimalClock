@@ -11,8 +11,11 @@ and a resizable Android AppWidget.
   Android versions.
 - Local time displayed as `HH:mm`, centered in the widget.
 - Tap the widget to open its settings.
-- Transparent or solid-color widget background, with adjustable rounded
-  corners.
+- Background color opacity controlled by a slider from 0% (transparent) to
+  100% (opaque); the default is fully transparent. Rounded corners are
+  adjustable.
+- Optional on/off high-contrast contour around the clock time, chosen to
+  contrast with the selected text color.
 - Text and background color selection from a palette or a custom RGB picker
   with sliders and six-digit hex entry.
 - Seven built-in font families and light, regular, medium, or bold weight
@@ -151,8 +154,6 @@ install, and launch the app on a selected physical device.
   approximation, not an exact rendering of every launcher size.
 - The fixed-size option uses 56 sp. Text appearance and font availability can
   vary by Android version and device.
-- Selecting a background color enables solid-background mode; the transparent
-  background toggle can restore wallpaper transparency at any time.
 - On Android versions before API 28, some font-weight choices are not
   independently representable; the view resources fall back to platform
   typeface styles.

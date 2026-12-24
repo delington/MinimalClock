@@ -64,6 +64,23 @@ class ClockWidgetProvider : AppWidgetProvider() {
             R.id.clock_cursive_light, R.id.clock_cursive_regular, R.id.clock_cursive_medium, R.id.clock_cursive_bold
         )
 
+        private val outlineClockIds = listOf(
+            R.id.clock_outline_sans_light, R.id.clock_outline_sans_regular,
+            R.id.clock_outline_sans_medium, R.id.clock_outline_sans_bold,
+            R.id.clock_outline_serif_light, R.id.clock_outline_serif_regular,
+            R.id.clock_outline_serif_medium, R.id.clock_outline_serif_bold,
+            R.id.clock_outline_mono_light, R.id.clock_outline_mono_regular,
+            R.id.clock_outline_mono_medium, R.id.clock_outline_mono_bold,
+            R.id.clock_outline_condensed_light, R.id.clock_outline_condensed_regular,
+            R.id.clock_outline_condensed_medium, R.id.clock_outline_condensed_bold,
+            R.id.clock_outline_black_light, R.id.clock_outline_black_regular,
+            R.id.clock_outline_black_medium, R.id.clock_outline_black_bold,
+            R.id.clock_outline_casual_light, R.id.clock_outline_casual_regular,
+            R.id.clock_outline_casual_medium, R.id.clock_outline_casual_bold,
+            R.id.clock_outline_cursive_light, R.id.clock_outline_cursive_regular,
+            R.id.clock_outline_cursive_medium, R.id.clock_outline_cursive_bold
+        )
+
         fun refreshAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val provider = ComponentName(context, ClockWidgetProvider::class.java)
@@ -89,8 +106,12 @@ class ClockWidgetProvider : AppWidgetProvider() {
                 makeBackground(
                     max(1, (widthDp * density).toInt()),
                     max(1, (heightDp * density).toInt()),
-                    if (settings.transparentBackground) android.graphics.Color.TRANSPARENT
-                    else settings.backgroundColor,
+                    android.graphics.Color.argb(
+                        (settings.backgroundOpacity * 255) / 100,
+                        android.graphics.Color.red(settings.backgroundColor),
+                        android.graphics.Color.green(settings.backgroundColor),
+                        android.graphics.Color.blue(settings.backgroundColor)
+                    ),
                     settings.cornerRadius * density
                 )
             )
@@ -103,8 +124,20 @@ class ClockWidgetProvider : AppWidgetProvider() {
             )
 
             val selectedClock = clockId(settings.fontFamily, settings.fontWeight)
-            clockIds.forEach { id ->
-                views.setViewVisibility(id, if (id == selectedClock) View.VISIBLE else View.GONE)
+            val selectedClockIndex = clockIds.indexOf(selectedClock)
+            clockIds.forEachIndexed { index, id ->
+                views.setViewVisibility(
+                    id,
+                    if (index == selectedClockIndex) View.VISIBLE else View.GONE
+                )
+                views.setViewVisibility(
+                    outlineClockIds[index],
+                    if (settings.outlineEnabled && index == selectedClockIndex) {
+                        View.VISIBLE
+                    } else {
+                        View.GONE
+                    }
+                )
             }
             val textSize = if (settings.autoSize) {
                 calculateTextSizeSp(
@@ -120,6 +153,17 @@ class ClockWidgetProvider : AppWidgetProvider() {
             }
             views.setTextViewTextSize(selectedClock, TypedValue.COMPLEX_UNIT_SP, textSize)
             views.setTextColor(selectedClock, settings.textColor)
+            if (settings.outlineEnabled) {
+                views.setTextViewTextSize(
+                    outlineClockIds[selectedClockIndex],
+                    TypedValue.COMPLEX_UNIT_SP,
+                    textSize + OUTLINE_EXTRA_TEXT_SIZE_SP
+                )
+                views.setTextColor(
+                    outlineClockIds[selectedClockIndex],
+                    ClockSettings.outlineColor(settings.textColor)
+                )
+            }
             val settingsIntent = Intent(context, SettingsActivity::class.java)
             val settingsPendingIntent = PendingIntent.getActivity(
                 context,
@@ -245,6 +289,7 @@ class ClockWidgetProvider : AppWidgetProvider() {
         private const val FIXED_TEXT_SIZE_SP = 56f
         private const val MIN_TEXT_SIZE_SP = 8f
         private const val MAX_TEXT_SIZE_SP = 180f
+        private const val OUTLINE_EXTRA_TEXT_SIZE_SP = 2f
         private const val SAMPLE_TIME = "88:88"
         private const val WEIGHTS_PER_FAMILY = 4
         private const val ACTION_DATE_REFRESH = "com.minimalclock.ACTION_DATE_REFRESH"
