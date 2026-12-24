@@ -1,0 +1,40 @@
+<resources>
+    <style name="WidgetClock">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:format12Hour">HH:mm</item>
+        <item name="android:format24Hour">HH:mm</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
+
+    <style name="WidgetClock.Serif.Light" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+    </style>
+    <style name="WidgetClock.Serif.Regular" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+    </style>
+    <style name="WidgetClock.Serif.Medium" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+    </style>
+    <style name="WidgetClock.Serif.Bold" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="WidgetClock.Mono.Light" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+    <style name="WidgetClock.Mono.Regular" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+    <style name="WidgetClock.Mono.Medium" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+    </style>
+    <style name="WidgetClock.Mono.Bold" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

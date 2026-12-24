@@ -1,0 +1,34 @@
+<resources>
+    <style name="WidgetClock.Serif.Light" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:fontWeight">300</item>
+    </style>
+    <style name="WidgetClock.Serif.Regular" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:fontWeight">400</item>
+    </style>
+    <style name="WidgetClock.Serif.Medium" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:fontWeight">500</item>
+    </style>
+    <style name="WidgetClock.Serif.Bold" parent="WidgetClock">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:fontWeight">700</item>
+    </style>
+    <style name="WidgetClock.Mono.Light" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontWeight">300</item>
+    </style>
+    <style name="WidgetClock.Mono.Regular" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontWeight">400</item>
+    </style>
+    <style name="WidgetClock.Mono.Medium" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontWeight">500</item>
+    </style>
+    <style name="WidgetClock.Mono.Bold" parent="WidgetClock">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontWeight">700</item>
+    </style>
+</resources>

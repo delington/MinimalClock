@@ -1,0 +1,70 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="true"
+    android:clipToPadding="true">
+
+    <ImageView
+        android:id="@+id/widget_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY" />
+
+    <TextClock
+        android:id="@+id/clock_sans_light"
+        style="@style/WidgetClock"
+        android:fontFamily="sans-serif-light"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_sans_regular"
+        style="@style/WidgetClock"
+        android:fontFamily="sans-serif"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_sans_medium"
+        style="@style/WidgetClock"
+        android:fontFamily="sans-serif-medium"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_sans_bold"
+        style="@style/WidgetClock"
+        android:fontFamily="sans-serif"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <TextClock
+        android:id="@+id/clock_serif_light"
+        style="@style/WidgetClock.Serif.Light"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_serif_regular"
+        style="@style/WidgetClock.Serif.Regular"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_serif_medium"
+        style="@style/WidgetClock.Serif.Medium"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_serif_bold"
+        style="@style/WidgetClock.Serif.Bold"
+        android:visibility="gone" />
+
+    <TextClock
+        android:id="@+id/clock_mono_light"
+        style="@style/WidgetClock.Mono.Light"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_mono_regular"
+        style="@style/WidgetClock.Mono.Regular"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_mono_medium"
+        style="@style/WidgetClock.Mono.Medium"
+        android:visibility="gone" />
+    <TextClock
+        android:id="@+id/clock_mono_bold"
+        style="@style/WidgetClock.Mono.Bold"
+        android:visibility="gone" />
+</FrameLayout>

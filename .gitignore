@@ -1,0 +1,46 @@
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local Android SDK configuration
+local.properties
+
+# Gradle and Kotlin local caches
+.gradle/
+.kotlin/
+
+# Build outputs
+build/
+**/build/
+out/
+
+# Android/Java generated files
+*.class
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys and signing configuration
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+key.properties
+signing.properties
+
+# Credentials, local environment files, and common service credentials
+.env
+.env.*
+!.env.example
+secrets.properties
+google-services.json
+service-account*.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

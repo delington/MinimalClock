@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MinimalClock</string>
+    <string name="widget_name">MinimalClock</string>
+    <string name="widget_description">A clean, customizable digital clock.</string>
+</resources>
