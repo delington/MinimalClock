@@ -8,6 +8,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,7 +52,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -337,7 +346,7 @@ private fun ClockPreview(settings: ClockSettings) {
                             ),
                             fontFamily = ClockSettings.composeFontFamily(settings.fontFamily),
                             fontWeight = ClockSettings.composeFontWeight(settings.fontWeight),
-                            fontSize = (timeSize + OUTLINE_EXTRA_TEXT_SIZE_SP).sp,
+                            fontSize = (timeSize * OUTLINE_TEXT_SIZE_FACTOR).sp,
                             maxLines = 1,
                             softWrap = false,
                             textAlign = TextAlign.Center
@@ -369,7 +378,7 @@ private fun ClockPreview(settings: ClockSettings) {
     }
 }
 
-private const val OUTLINE_EXTRA_TEXT_SIZE_SP = 2f
+private const val OUTLINE_TEXT_SIZE_FACTOR = 1.08f
 
 @Composable
 private fun SettingsSection(title: String, content: @Composable () -> Unit) {
@@ -458,13 +467,21 @@ private fun ColorPickerDialog(
     var hex by remember(initialColor) {
         mutableStateOf(String.format("#%06X", 0xFFFFFF and initialColor))
     }
-    val red = android.graphics.Color.red(selectedColor)
-    val green = android.graphics.Color.green(selectedColor)
-    val blue = android.graphics.Color.blue(selectedColor)
+    val initialHsv = remember(initialColor) {
+        FloatArray(3).also { android.graphics.Color.colorToHSV(initialColor, it) }
+    }
+    var hue by remember(initialColor) { mutableStateOf(initialHsv[0]) }
+    var saturation by remember(initialColor) { mutableStateOf(initialHsv[1]) }
+    var brightness by remember(initialColor) { mutableStateOf(initialHsv[2]) }
+    var paletteSize by remember { mutableStateOf(Size.Zero) }
+    var hueSliderSize by remember { mutableStateOf(Size.Zero) }
 
-    fun updateColor(color: Int) {
-        selectedColor = color
-        hex = String.format("#%06X", 0xFFFFFF and color)
+    fun updateSelectedColor(h: Float, s: Float, v: Float) {
+        hue = h
+        saturation = s
+        brightness = v
+        selectedColor = android.graphics.Color.HSVToColor(floatArrayOf(h, s, v))
+        hex = String.format("#%06X", 0xFFFFFF and selectedColor)
     }
 
     AlertDialog(
@@ -485,14 +502,115 @@ private fun ColorPickerDialog(
                     )
                     Text(hex, style = MaterialTheme.typography.titleMedium)
                 }
-                ColorChannelSlider("Red", red) {
-                    updateColor(android.graphics.Color.rgb(it, green, blue))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .onSizeChanged { paletteSize = Size(it.width.toFloat(), it.height.toFloat()) }
+                        .pointerInput(hue) {
+                            detectDragGestures(
+                                onDragStart = { position ->
+                                    if (paletteSize.width > 0f && paletteSize.height > 0f) {
+                                        val s = (position.x / paletteSize.width).coerceIn(0f, 1f)
+                                        val v = (1f - position.y / paletteSize.height).coerceIn(0f, 1f)
+                                        updateSelectedColor(hue, s, v)
+                                    }
+                                },
+                                onDrag = { change, _ ->
+                                    if (paletteSize.width > 0f && paletteSize.height > 0f) {
+                                        change.consume()
+                                        val s = (change.position.x / paletteSize.width).coerceIn(0f, 1f)
+                                        val v = (1f - change.position.y / paletteSize.height).coerceIn(0f, 1f)
+                                        updateSelectedColor(hue, s, v)
+                                    }
+                                }
+                            )
+                        }
+                ) {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        drawRect(Color.hsv(hue, 1f, 1f))
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(Color.White, Color.Transparent)
+                            )
+                        )
+                        drawRect(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(Color.Transparent, Color.Black)
+                            )
+                        )
+                        val thumb = Offset(
+                            x = saturation * size.width,
+                            y = (1f - brightness) * size.height
+                        )
+                        drawCircle(
+                            color = Color.White,
+                            radius = 9.dp.toPx(),
+                            center = thumb,
+                            style = Stroke(width = 3.dp.toPx())
+                        )
+                        drawCircle(
+                            color = Color.Black.copy(alpha = 0.6f),
+                            radius = 10.dp.toPx(),
+                            center = thumb,
+                            style = Stroke(width = 1.dp.toPx())
+                        )
+                    }
                 }
-                ColorChannelSlider("Green", green) {
-                    updateColor(android.graphics.Color.rgb(red, it, blue))
-                }
-                ColorChannelSlider("Blue", blue) {
-                    updateColor(android.graphics.Color.rgb(red, green, it))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .onSizeChanged { hueSliderSize = Size(it.width.toFloat(), it.height.toFloat()) }
+                        .pointerInput(Unit) {
+                            detectDragGestures(
+                                onDragStart = { position ->
+                                    if (hueSliderSize.width > 0f) {
+                                        val h = (position.x / hueSliderSize.width).coerceIn(0f, 1f) * 360f
+                                        updateSelectedColor(h, saturation, brightness)
+                                    }
+                                },
+                                onDrag = { change, _ ->
+                                    if (hueSliderSize.width > 0f) {
+                                        change.consume()
+                                        val h = (change.position.x / hueSliderSize.width).coerceIn(0f, 1f) * 360f
+                                        updateSelectedColor(h, saturation, brightness)
+                                    }
+                                }
+                            )
+                        }
+                ) {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        drawRoundRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(
+                                    Color.Red,
+                                    Color.Yellow,
+                                    Color.Green,
+                                    Color.Cyan,
+                                    Color.Blue,
+                                    Color.Magenta,
+                                    Color.Red
+                                )
+                            ),
+                            cornerRadius = CornerRadius(size.height / 2f)
+                        )
+                        val thumbX = hue / 360f * size.width
+                        drawCircle(
+                            color = Color.White,
+                            radius = 7.dp.toPx(),
+                            center = Offset(thumbX, size.height / 2f),
+                            style = Stroke(width = 3.dp.toPx())
+                        )
+                        drawCircle(
+                            color = Color.Black.copy(alpha = 0.7f),
+                            radius = 8.dp.toPx(),
+                            center = Offset(thumbX, size.height / 2f),
+                            style = Stroke(width = 1.dp.toPx())
+                        )
+                    }
                 }
                 OutlinedTextField(
                     value = hex,
@@ -502,11 +620,17 @@ private fun ColorPickerDialog(
                             .take(7)
                         hex = normalized
                         if (normalized.matches(Regex("#[0-9A-F]{6}"))) {
-                            selectedColor = android.graphics.Color.rgb(
+                            val color = android.graphics.Color.rgb(
                                 normalized.substring(1, 3).toInt(16),
                                 normalized.substring(3, 5).toInt(16),
                                 normalized.substring(5, 7).toInt(16)
                             )
+                            val hsv = FloatArray(3)
+                            android.graphics.Color.colorToHSV(color, hsv)
+                            selectedColor = color
+                            hue = hsv[0]
+                            saturation = hsv[1]
+                            brightness = hsv[2]
                         }
                     },
                     label = { Text("Hex color") },
@@ -523,29 +647,13 @@ private fun ColorPickerDialog(
                 },
                 enabled = hex.matches(Regex("#[0-9A-F]{6}"))
             ) {
-                Text("Apply")
+                Text("OK")
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("Cancel") }
         }
     )
-}
-
-@Composable
-private fun ColorChannelSlider(
-    channelName: String,
-    value: Int,
-    onValueChange: (Int) -> Unit
-) {
-    Column {
-        Text("$channelName: $value", style = MaterialTheme.typography.labelLarge)
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { onValueChange(it.roundToInt().coerceIn(0, 255)) },
-            valueRange = 0f..255f
-        )
-    }
 }
 
 @Composable

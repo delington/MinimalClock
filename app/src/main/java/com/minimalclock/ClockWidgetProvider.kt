@@ -157,7 +157,7 @@ class ClockWidgetProvider : AppWidgetProvider() {
                 views.setTextViewTextSize(
                     outlineClockIds[selectedClockIndex],
                     TypedValue.COMPLEX_UNIT_SP,
-                    textSize + OUTLINE_EXTRA_TEXT_SIZE_SP
+                    textSize * OUTLINE_TEXT_SIZE_FACTOR
                 )
                 views.setTextColor(
                     outlineClockIds[selectedClockIndex],
@@ -289,7 +289,7 @@ class ClockWidgetProvider : AppWidgetProvider() {
         private const val FIXED_TEXT_SIZE_SP = 56f
         private const val MIN_TEXT_SIZE_SP = 8f
         private const val MAX_TEXT_SIZE_SP = 180f
-        private const val OUTLINE_EXTRA_TEXT_SIZE_SP = 2f
+        private const val OUTLINE_TEXT_SIZE_FACTOR = 1.08f
         private const val SAMPLE_TIME = "88:88"
         private const val WEIGHTS_PER_FAMILY = 4
         private const val ACTION_DATE_REFRESH = "com.minimalclock.ACTION_DATE_REFRESH"

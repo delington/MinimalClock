@@ -14,10 +14,12 @@ and a resizable Android AppWidget.
 - Background color opacity controlled by a slider from 0% (transparent) to
   100% (opaque); the default is fully transparent. Rounded corners are
   adjustable.
-- Optional on/off high-contrast contour around the clock time, chosen to
-  contrast with the selected text color.
-- Text and background color selection from a palette or a custom RGB picker
-  with sliders and six-digit hex entry.
+- Optional high-contrast contour around the clock time, chosen to contrast
+  with the selected text color. The contour scales with the clock and uses a
+  larger text layer in both the settings preview and widget.
+- Text and background color selection from a palette or a custom HSV color
+  picker with a 2D saturation/brightness palette, hue slider, color swatch,
+  and six-digit hex entry. Changes are applied only when confirmed.
 - Seven built-in font families and light, regular, medium, or bold weight
   choices.
 - A compact date and weekday below the clock, with English or Hungarian
@@ -94,8 +96,8 @@ use a multi-layered architecture or dependency injection.
 
 - Android Studio with support for Android Gradle Plugin 8.13.2 and Android
   SDK 36.
-- JDK 17 or newer. The Gradle Wrapper is included; use Android Studio's
-  configured JDK or set `JAVA_HOME`.
+- JDK 17–24. The Gradle Wrapper is included; use Android Studio's configured
+  JDK or set `JAVA_HOME`.
 - Android SDK Platform 36 and Android SDK Build-Tools 36.0.0, with their
   licenses accepted.
 - Internet access for the first Gradle sync/build to download Gradle and
@@ -139,6 +141,11 @@ installed, run this from the project root:
 adb devices
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+The debug APK is signed with the local debug key. If the installed
+**MinimalClock** app was signed with a different key, Android will reject an
+in-place update; uninstalling first removes the app's saved settings and
+widgets.
 
 Open **MinimalClock** from the app launcher to configure it, then add its widget
 from the launcher's Widgets picker. Android Studio's Run action can also build,
